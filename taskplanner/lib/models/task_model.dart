@@ -1,5 +1,6 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 
+
 class Task{
   String id;
   String name;
@@ -36,5 +37,7 @@ class Task{
       'isUpdated': isUpdated,
     };
   }
+
+ 
 
 }
