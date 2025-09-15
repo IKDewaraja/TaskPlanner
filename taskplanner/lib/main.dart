@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:taskplanner/pages/home_page.dart';
 
 void main() async {
 
@@ -15,9 +16,10 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MaterialApp (
       title: 'Task Planner',
+      theme: ThemeData.dark(),
     
       
-      home: const Scaffold(
+      home: HomePage(
         
       
       ),

@@ -27,7 +27,7 @@ class Task{
     );
   }
 
-    // Convert a task to a map to save to Firestore
+    // Convert the task model to a firebase document
   Map<String, dynamic> toJson() {
     return {
       'name': name,
