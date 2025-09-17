@@ -32,6 +32,7 @@ class _HomePageState extends State<HomePage> {
               border: OutlineInputBorder(),
             ),
           ),
+
           actions: [
             // Cancel button
             TextButton(
@@ -40,6 +41,7 @@ class _HomePageState extends State<HomePage> {
               },
               child: const Text('Cancel'),
             ),
+
             // Save button
             TextButton(
               onPressed: () async {
@@ -52,6 +54,54 @@ class _HomePageState extends State<HomePage> {
               child: const Text('Save'),
             ),
           ],
+        );
+      },
+    );
+  }
+
+  //open a bottom sheet to edit task
+  void showEditTaskBottomSheet(Task task) {
+    _taskController.text = task.name;
+
+    showModalBottomSheet(
+      context: context,
+      builder: (context) {
+        return SingleChildScrollView(
+          child: Padding(
+            padding: EdgeInsets.symmetric(vertical: 30, horizontal: 15),
+            child: SizedBox(
+              height: MediaQuery.of(context).size.height * 0.6,
+              child: Column(
+                children: [
+                  TextField(
+                    controller: _taskController,
+                    decoration: InputDecoration(
+                      hintText: "Edit Task Name",
+                      border: OutlineInputBorder(
+                        borderRadius: BorderRadius.circular(10),
+                        borderSide: BorderSide(color: Colors.blue),
+                      ),
+                    ),
+                  ),
+
+                  SizedBox(height: 10),
+
+                  ElevatedButton(
+                    onPressed: () async {
+                      task.name = _taskController.text;
+                      task.updatedAt = DateTime.now();
+                      task.isUpdated = true;
+
+                      await TaskService().updateTask(task);
+                      _taskController.clear();
+                      Navigator.of(context).pop();
+                    },
+                    child: Text("update task"),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );
@@ -79,6 +129,9 @@ class _HomePageState extends State<HomePage> {
               itemCount: tasks.length,
               itemBuilder: (context, index) {
                 final Task task = tasks[index];
+
+
+                //task card as a list tile
                 return Card(
                   child: ListTile(
                     title: Text(task.name),
@@ -100,10 +153,17 @@ class _HomePageState extends State<HomePage> {
                       onPressed: () async {
                         TaskService().deleteTask(task.id);
                       },
+
                       icon: Icon(
-                        Icons.delete,
-                      ),
+                        Icons.delete
+                        ),
                     ),
+
+
+                    //tap the card and edit the task
+                    onTap: () {
+                      showEditTaskBottomSheet(task);
+                    },
                   ),
                 );
               },

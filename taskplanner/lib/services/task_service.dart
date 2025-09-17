@@ -23,7 +23,7 @@ class TaskService {
       final Map<String, dynamic> data = task.toJson();
 
       //add the task to the firestore collection
-      final  DocumentReference docRef = await _taskCollection.add(data);
+      final DocumentReference docRef = await _taskCollection.add(data);
 
       //update the task with the generated ID
       await docRef.update({"id": docRef.id});
@@ -44,6 +44,18 @@ class TaskService {
               )
               .toList(),
     );
+  }
+
+  //method to update a task in the firestore collection
+  Future<void> updateTask(Task task) async {
+    try {
+  final Map<String, dynamic> data = task.toJson();
+  await _taskCollection.doc(task.id).update(data);
+  print("Task Updated");
+}  catch (error) {
+  print("Error updating task: $error");
+
+}
   }
 
   //method to delete a task from the firestore collection
